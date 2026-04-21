@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prakash Kumar Barik — Senior Data & Analytics Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --surface: #111520;
+      --surface2: #161b2e;
+      --border: #1e2540;
+      --accent: #4f8ef7;
+      --accent2: #7c3aed;
+      --accent3: #06d6a0;
+      --gold: #f4c542;
+      --text: #e8eaf6;
+      --muted: #6b7398;
+      --bright: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── GRADIENT ORBS ─── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 600px; height: 600px; top: -200px; left: -100px; background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%); }
+    .orb-2 { width: 500px; height: 500px; bottom: 10%; right: -150px; background: radial-gradient(circle, rgba(124,58,237,0.10) 0%, transparent 70%); }
+    .orb-3 { width: 400px; height: 400px; top: 50%; left: 40%; background: radial-gradient(circle, rgba(6,214,160,0.06) 0%, transparent 70%); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,13,20,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--bright);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      color: var(--bright);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.6s;
+    }
+
+    .hero-title strong { color: var(--gold); font-weight: 600; }
+
+    .hero-summary {
+      max-width: 680px;
+      font-size: 1.05rem;
+      color: #8b93b8;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.8s;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 1s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,142,247,0.35); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      color: var(--bright);
+      line-height: 1;
+    }
+
+    .stat-num span { color: var(--accent); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.4rem;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--bright);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 3.5rem;
+      font-size: 1rem;
+    }
+
+    /* ─── EXPERTISE GRID ─── */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .expertise-card {
+      background: var(--surface);
+      padding: 2rem;
+      transition: background 0.25s;
+    }
+
+    .expertise-card:hover { background: var(--surface2); }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-section { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-group h3 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: #9ba3c8;
+      background: var(--bg);
+      transition: all 0.2s;
+    }
+
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── EXPERIENCE ─── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .timeline-item:last-child { border-bottom: none; }
+
+    .timeline-left {
+      padding-top: 0.2rem;
+    }
+
+    .tl-company {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+
+    .tl-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .tl-location {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .tl-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--bright);
+      margin-bottom: 0.8rem;
+    }
+
+    .tl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .tl-bullets li {
+      font-size: 0.9rem;
+      color: #8b93b8;
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent3);
+      font-size: 0.7rem;
+      top: 0.28rem;
+    }
+
+    .tl-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(79,142,247,0.08);
+      border: 1px solid rgba(79,142,247,0.2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+
+    /* ─── ACHIEVEMENTS ─── */
+    .achievements-section { background: var(--surface); }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .ach-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ach-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .ach-card:hover::before { transform: scaleX(1); }
+    .ach-card:hover { border-color: rgba(79,142,247,0.3); transform: translateY(-3px); }
+
+    .ach-metric {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .ach-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .ach-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── EDUCATION ─── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      background: var(--surface);
+    }
+
+    .edu-degree {
+      font-size: 0.72rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--accent3);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-school {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--bright);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-year {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-section {
+      background: linear-gradient(135deg, #0e1322 0%, #111828 100%);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--bright);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .contact-sub {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.25s;
+      font-size: 0.9rem;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(79,142,247,0.05);
+    }
+
+    .cl-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--surface2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .timeline-left { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">P<span>.</span>Barik</div>
+    <ul class="nav-links">
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Impact</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="hero-eyebrow">// Senior Data & Analytics Leader — 14+ Years</p>
+    <h1>Prakash Kumar<br /><em>Barik</em></h1>
+    <p class="hero-title">
+      <strong>Senior Data & Analytics Consultant</strong> · MDM & Mainframe Modernization Lead
+    </p>
+    <p class="hero-summary">
+      Transforming complex enterprise data ecosystems into strategic business assets. 
+      Expert in governing $5M+ programs, architecting MDM platforms for 100M+ records, 
+      and delivering real-time analytics that drive decisions at the C-suite level.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn btn-primary">View Experience ↓</a>
+      <a href="https://www.linkedin.com/in/prakash-kumar-barik-5547b5128/" target="_blank" class="btn btn-outline">LinkedIn →</a>
+      <a href="mailto:Prakashkumarbarik@ymail.com" class="btn btn-outline">Email Me</a>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div>
+        <div class="stat-num">14<span>+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">$5<span>M</span></div>
+        <div class="stat-label">Programs Led</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>M+</span></div>
+        <div class="stat-label">Records Governed</div>
+      </div>
+      <div>
+        <div class="stat-num">40<span>+</span></div>
+        <div class="stat-label">Enterprise Dashboards</div>
+      </div>
+      <div>
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Reporting Error Reduction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expertise -->
+  <section id="expertise">
+    <div class="container">
+      <p class="section-tag reveal">// what I do</p>
+      <h2 class="section-title reveal">Core Expertise</h2>
+      <p class="section-subtitle reveal">End-to-end data leadership — from legacy modernization to real-time analytics pipelines.</p>
+
+      <div class="expertise-grid reveal">
+        <div class="expertise-card">
+          <div class="card-icon">🏛️</div>
+          <div class="card-title">Enterprise Modernization</div>
+          <div class="card-desc">Migrating mission-critical Mainframe (CICS/DB2) environments to modern Oracle, REST API, and cloud-ready architectures with zero-downtime go-lives.</div>
+        </div>
+        <div class="expertise-card">
+          <div class="card-icon">🧩</div>
+          <div class="card-title">Master Data Management</div>
+          <div class="card-desc">Architecting "Golden Source" MDM platforms for 100M+ records with complex survivorship, hierarchy, and lineage frameworks for Tier-1 banking.</div>
+        </div>
+        <div class="expertise-card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Full-Stack Data Engineering</div>
+          <div class="card-desc">End-to-end ETL/ELT orchestration using Informatica, Teradata, and Python to build scalable, high-performance pipelines for OLTP and OLAP systems.</div>
+        </div>
+        <div class="expertise-card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Executive BI & Tableau</div>
+          <div class="card-desc">Architecting "Single Source of Truth" dashboards for CEOs and VPs, eliminating manual hours annually through enterprise-wide Tableau deployments.</div>
+        </div>
+        <div class="expertise-card">
+          <div class="card-icon">🛡️</div>
+          <div class="card-title">Regulatory Compliance</div>
+          <div class="card-desc">Immutable audit frameworks and data governance models meeting SOX, CCAR, FDIC, and CMS (Medicare) requirements with zero audit findings.</div>
+        </div>
+        <div class="expertise-card">
+          <div class="card-icon">🚀</div>
+          <div class="card-title">Program Leadership</div>
+          <div class="card-desc">Proven track record as Program Lead for $5M+ global initiatives governing cross-functional teams of 50+ across UI, API, Data, and Analytics workstreams.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" style="background: var(--surface);">
+    <div class="container">
+      <p class="section-tag reveal">// career history</p>
+      <h2 class="section-title reveal">Professional Experience</h2>
+      <p class="section-subtitle reveal">14+ years delivering enterprise-scale data solutions across banking, healthcare, and automotive.</p>
+
+      <div class="timeline">
+
+        <!-- PNC Bank -->
+        <div class="timeline-item reveal">
+          <div class="timeline-left">
+            <div class="tl-company">PNC Bank</div>
+            <div class="tl-period">Mar 2020 – Present</div>
+            <div class="tl-location">Nashville, TN</div>
+          </div>
+          <div>
+            <div class="tl-highlight">🏦 Current Role</div>
+            <div class="tl-role">Senior Data & Analytics Consultant<br /><span style="font-size:0.88rem;color:var(--muted);font-weight:400">MDM & Mainframe Modernization Lead</span></div>
+            <ul class="tl-bullets">
+              <li>Led enterprise modernization of legacy Customer Information File (CIF) platform from IBM DB2 mainframe to modern UI + API-driven architecture</li>
+              <li>Owned Customer & Account MDM platform (100M+ records) on Oracle, establishing the golden source for regulatory, risk, and operational systems</li>
+              <li>Directed $4M transformation program with 100+ cross-functional resources across UI, API, Data, and Analytics workstreams</li>
+              <li>Led 4+ M&A customer data integrations with zero regulatory findings across survivorship, hierarchy, and lineage frameworks</li>
+              <li>Engineered immutable transaction-level audit framework for SOX and CCAR compliance</li>
+              <li>Designed TIN/SSN governance framework, reducing FATCA/CRS reporting errors by 98%</li>
+              <li>Delivered Customer 360 data model providing unified view of customers, accounts, and relationships enterprise-wide</li>
+              <li>Delivered 40+ enterprise dashboards via Tableau, consumed by FDIC and Internal Audit for real-time compliance monitoring</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cigna -->
+        <div class="timeline-item reveal">
+          <div class="timeline-left">
+            <div class="tl-company">Cigna Healthcare</div>
+            <div class="tl-period">Aug 2019 – Mar 2020</div>
+            <div class="tl-location">Nashville, TN</div>
+          </div>
+          <div>
+            <div class="tl-role">Senior Software Engineer<br /><span style="font-size:0.88rem;color:var(--muted);font-weight:400">Medicare Data Governance & Automation</span></div>
+            <ul class="tl-bullets">
+              <li>Architected automated Medicare PHS data extract platform integrating Teradata, Microsoft SQL Server, and flat-file outputs via Informatica, PowerShell, and Active Batch</li>
+              <li>Built change-data detection framework using metadata-driven configuration tables to dynamically generate extraction logic</li>
+              <li>Reduced processing time from 4–6 hours to ~50 minutes across 10+ high-volume extracts through parallelization and tuning</li>
+              <li>Implemented Active Batch workflow orchestration with conditional logic, enabling end-to-end monitoring and alerting for CMS audits</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Nissan -->
+        <div class="timeline-item reveal">
+          <div class="timeline-left">
+            <div class="tl-company">Nissan North America</div>
+            <div class="tl-period">Mar 2012 – Aug 2019</div>
+            <div class="tl-location">Franklin, TN</div>
+          </div>
+          <div>
+            <div class="tl-role">Senior Software Engineer → Lead Data Architect & Program Manager</div>
+            <ul class="tl-bullets">
+              <li>Program Lead for 50-member global team replacing legacy CICS/DB2 with Oracle + REST API + Java architecture ($5M program)</li>
+              <li>Architected "Single Source of Truth" UI capturing all wholesale, retail, and assignment metrics for North American operations — zero-downtime go-live</li>
+              <li>Engineered end-to-end automation pipeline replacing Director-level Excel macros, providing 1,200+ dealers real-time vehicle assignment visibility</li>
+              <li>Led revenue recognition transformation (Truck to Rail departure), driving 40% sales uplift in go-live year</li>
+              <li>Designed inaugural real-time inventory pipeline for the Nissan LEAF, enabling the #1 non-luxury EV launch in the U.S.</li>
+              <li>Eliminated manual reporting hours annually across HQ and dealerships via CEO/VP-level Tableau dashboards</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-tag reveal">// technical stack</p>
+      <h2 class="section-title reveal">Skills & Technologies</h2>
+      <p class="section-subtitle reveal">A battle-tested stack across enterprise data engineering, analytics, and modernization.</p>
+
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <h3>ETL & Integration</h3>
+          <div class="skill-tags">
+            <span class="tag">Informatica PowerCenter</span>
+            <span class="tag">Data Integration Hub</span>
+            <span class="tag">IDQ</span>
+            <span class="tag">Active Batch</span>
+            <span class="tag">SSIS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Databases</h3>
+          <div class="skill-tags">
+            <span class="tag">Oracle</span>
+            <span class="tag">Teradata</span>
+            <span class="tag">IBM DB2</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Hadoop</span>
+            <span class="tag">ADABAS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Reporting & BI</h3>
+          <div class="skill-tags">
+            <span class="tag">Tableau Desktop</span>
+            <span class="tag">Tableau Server</span>
+            <span class="tag">OBIEE</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Looker</span>
+            <span class="tag">SSRS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <div class="skill-tags">
+            <span class="tag">SQL / PL-SQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">Shell Scripting</span>
+            <span class="tag">COBOL</span>
+            <span class="tag">JCL</span>
+            <span class="tag">CICS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data Modeling</h3>
+          <div class="skill-tags">
+            <span class="tag">Star Schema</span>
+            <span class="tag">Snowflake</span>
+            <span class="tag">OLAP / OLTP</span>
+            <span class="tag">MDM</span>
+            <span class="tag">Erwin</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>DevOps & Methodology</h3>
+          <div class="skill-tags">
+            <span class="tag">GitHub</span>
+            <span class="tag">Jenkins</span>
+            <span class="tag">Udeploy</span>
+            <span class="tag">Agile / Scrum</span>
+            <span class="tag">JIRA</span>
+            <span class="tag">Confluence</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Domains</h3>
+          <div class="skill-tags">
+            <span class="tag">Retail Banking</span>
+            <span class="tag">Healthcare</span>
+            <span class="tag">Automotive</span>
+            <span class="tag">Finance</span>
+            <span class="tag">Manufacturing</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Web & Scripting</h3>
+          <div class="skill-tags">
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Angular</span>
+            <span class="tag">PowerShell</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="achievements-section">
+    <div class="container">
+      <p class="section-tag reveal">// measurable impact</p>
+      <h2 class="section-title reveal">Key Achievements</h2>
+      <p class="section-subtitle reveal">Numbers that define the business value delivered across 14+ years.</p>
+
+      <div class="ach-grid reveal">
+        <div class="ach-card">
+          <div class="ach-metric">$4M</div>
+          <div class="ach-title">Transformation Program Directed</div>
+          <div class="ach-desc">Led CIF modernization at PNC Bank with 100+ cross-functional resources across UI, API, Data, and Analytics workstreams.</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-metric">98%</div>
+          <div class="ach-title">FATCA/CRS Error Reduction</div>
+          <div class="ach-desc">Designed TIN/SSN governance framework that slashed regulatory reporting errors by 98% at PNC Bank.</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-metric">~87%</div>
+          <div class="ach-title">Processing Time Reduced</div>
+          <div class="ach-desc">Cut Cigna Medicare extract processing from 4–6 hours to ~50 minutes via parallelization and performance tuning.</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-metric">40%</div>
+          <div class="ach-title">Sales Uplift</div>
+          <div class="ach-desc">Led revenue recognition transformation at Nissan that resulted in a 40% sales uplift in the go-live year.</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-metric">1,200+</div>
+          <div class="ach-title">Dealers Empowered</div>
+          <div class="ach-desc">Delivered real-time vehicle assignment visibility to 1,200+ Nissan dealerships replacing manual Director-level Excel macros.</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-metric">#1</div>
+          <div class="ach-title">Non-Luxury EV Launch</div>
+          <div class="ach-desc">Designed the real-time inventory pipeline for Nissan LEAF, enabling its position as #1 non-luxury EV in the U.S. at launch.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <p class="section-tag reveal">// academic foundation</p>
+      <h2 class="section-title reveal">Education</h2>
+
+      <div class="edu-grid reveal">
+        <div class="edu-card">
+          <div class="edu-degree">B.Tech</div>
+          <div class="edu-school">Biju Patnaik University of Technology</div>
+          <div class="edu-year">Rourkela, Orissa · 2011</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Diploma</div>
+          <div class="edu-school">State Council for Technical Education & Vocational Training</div>
+          <div class="edu-year">Orissa · 2008</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Secondary</div>
+          <div class="edu-school">Board of Secondary Education</div>
+          <div class="edu-year">Orissa · 2005</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-tag">// get in touch</p>
+          <h2 class="contact-heading">Let's build something <em style="font-style:italic;color:var(--accent)">great</em> together.</h2>
+          <p class="contact-sub">Open to senior leadership opportunities in Data, Analytics, and AI-driven transformation in Banking & Financial Services.</p>
+          <a href="mailto:Prakashkumarbarik@ymail.com" class="btn btn-primary">Send a Message →</a>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:Prakashkumarbarik@ymail.com" class="contact-link">
+            <div class="cl-icon">✉️</div>
+            <div>
+              <div style="font-weight:600;color:var(--bright);font-size:0.82rem;">Email</div>
+              <div>Prakashkumarbarik@ymail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/prakash-kumar-barik-5547b5128/" target="_blank" class="contact-link">
+            <div class="cl-icon">💼</div>
+            <div>
+              <div style="font-weight:600;color:var(--bright);font-size:0.82rem;">LinkedIn</div>
+              <div>prakash-kumar-barik-5547b5128</div>
+            </div>
+          </a>
+          <a href="tel:6159307707" class="contact-link">
+            <div class="cl-icon">📱</div>
+            <div>
+              <div style="font-weight:600;color:var(--bright);font-size:0.82rem;">Phone</div>
+              <div>(615) 930-7707</div>
+            </div>
+          </a>
+          <div class="contact-link" style="cursor:default;">
+            <div class="cl-icon">📍</div>
+            <div>
+              <div style="font-weight:600;color:var(--bright);font-size:0.82rem;">Location</div>
+              <div>Franklin, TN 37067 · USA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Prakash Kumar Barik · Senior Data & Analytics Consultant · Franklin, TN</span>
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth nav active state
+    const sections = document.querySelectorAll('section[id], .stats-bar');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id || '';
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
